@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bedrock — Creator warm layer preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ===== Bedrock base tokens (shared brand DNA) ===== */
+:root{
+  --bg:#0a0a0a; --surface:#141413; --deep:#050505;
+  --head:#f2f1eb; --body:#d8d6cc; --mono:#8c8a82; --tertiary:#6f6d66;
+  --sage:#8a9a78; --hair:#232321; --cream:#f2f1eb;
+  --font-serif:"Source Serif 4",Georgia,serif;
+  --font-sans:"Inter",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.serif,h1,h2,h3{font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;line-height:1.08;color:var(--head)}
+h1{font-size:clamp(2.2rem,5vw,3rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3vw,2.2rem)}
+h3{font-size:1.25rem}
+.num{font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;color:var(--head);font-variant-numeric:tabular-nums}
+.identity{font-style:italic;color:var(--sage)}
+.mono{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mono)}
+.eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mono)}
+.meta{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.04em;color:var(--mono)}
+.field-label{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mono);display:block}
+.card{background:var(--surface);border:1px solid var(--hair);padding:1.5rem}
+.btn{font-family:var(--font-sans);font-size:.9rem;border-radius:2px;border:1px solid var(--hair);background:transparent;color:var(--head);padding:.7rem 1.1rem;cursor:pointer}
+.btn--sage{border-color:var(--sage);color:var(--sage)}
+.btn--danger{color:var(--body)}
+.input{font-family:var(--font-mono);font-size:.85rem;border-radius:2px;border:1px solid var(--hair);background:var(--bg);color:var(--head);padding:.6rem .7rem;width:100%}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .5rem;border:1px solid var(--hair);color:var(--mono)}
+.tag--accepted{color:var(--sage);border-color:var(--sage)}
+.tag--negotiating{color:var(--sage);border-color:var(--sage)}
+.shell{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid var(--hair)}
+.topbar-brand{display:flex;align-items:center;gap:.7rem}
+.topbar-brand .wordmark{font-family:var(--font-serif);font-size:1.1rem;color:var(--head)}
+.brandmark{position:relative;width:22px;height:22px;border:1px solid var(--head);flex:none}
+.brandmark::before,.brandmark::after{content:"";position:absolute;background:var(--head)}
+.brandmark::before{left:50%;top:4px;bottom:4px;width:1px;transform:translateX(-50%)}
+.brandmark::after{top:50%;left:4px;right:4px;height:1px;transform:translateY(-50%)}
+.section-head{padding-block:1.75rem;border-top:1px solid var(--hair)}
+.nav-link{color:var(--mono);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.nav-link[data-active="true"]{color:var(--head);border-bottom-color:var(--sage)}
+
+/* ============ PORTAL — WARM CREATOR LAYER (copied verbatim from globals.css) ============ */
+.portal-warm{--surface:#1a1712;--surface-soft:#211d16;--warm-border:#2c271f;--accept:#9fb184;--decline:#c0876a;
+  --warm-shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px -18px rgba(138,154,120,.22),0 6px 18px -12px rgba(0,0,0,.55);
+  --r-card:14px;--r-input:10px}
+.portal-warm .eyebrow{font-family:var(--font-sans);font-size:.82rem;font-weight:600;letter-spacing:0;text-transform:none;color:#a7b591}
+.portal-warm .field-label{font-family:var(--font-sans);font-size:.82rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--body)}
+.portal-warm .meta{font-family:var(--font-sans);font-size:.88rem;letter-spacing:0;text-transform:none;color:var(--mono);line-height:1.5}
+.portal-warm .topbar-brand .mono{text-transform:none;letter-spacing:.01em}
+.portal-warm .section-head{display:block;border-top:0;padding-block:1.75rem 1rem}
+.portal-warm .card{border-radius:var(--r-card);border-color:var(--warm-border);box-shadow:var(--warm-shadow)}
+.portal-warm .card--link{transition:border-color 160ms ease,transform 160ms ease,box-shadow 160ms ease}
+.portal-warm .card--link:hover{border-color:var(--sage);transform:translateY(-2px);background:var(--surface)}
+.portal-warm .btn{font-family:var(--font-sans);font-weight:500;font-size:.95rem;border-radius:999px;border-color:var(--warm-border);padding:.85rem 1.5rem}
+.portal-warm .btn--sage{background:var(--sage);border-color:var(--sage);color:#0a0a0a}
+.portal-warm .btn--sage:hover{filter:brightness(1.08)}
+.portal-warm .btn--danger{color:var(--mono);border-color:var(--warm-border)}
+.portal-warm .btn--danger:hover{color:var(--decline);border-color:var(--decline)}
+.portal-warm .input{font-family:var(--font-sans);font-size:.95rem;letter-spacing:0;border-radius:var(--r-input);border-color:var(--warm-border);background:var(--surface-soft);padding:.8rem .9rem}
+.portal-warm .input:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(138,154,120,.18);outline:none}
+.portal-warm .tag{border-radius:999px;font-family:var(--font-sans);font-size:.72rem;font-weight:500;letter-spacing:0;text-transform:none;padding:.25rem .7rem}
+.portal-warm .tag--confirmed{background:var(--sage);color:#0a0a0a;border-color:var(--sage)}
+.portal-warm .take-num{font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;line-height:1;color:var(--sage);font-variant-numeric:tabular-nums}
+.portal-warm .chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--surface-soft);border:1px solid var(--warm-border);border-radius:999px;padding:.35rem .8rem;font-family:var(--font-sans);font-size:.82rem;color:var(--body)}
+.portal-warm .swipe-card{border-radius:20px;padding:1.75rem;box-shadow:0 2px 6px rgba(0,0,0,.4),0 22px 60px -24px rgba(0,0,0,.7),0 14px 40px -22px rgba(138,154,120,.2)}
+.portal-warm .swipe-card[data-intent="accept"]{border-color:var(--accept);box-shadow:0 0 0 1px var(--accept),0 22px 60px -22px rgba(159,177,132,.45)}
+.portal-warm .swipe-badge{display:inline-block;border-radius:999px;padding:.3rem .85rem;font-family:var(--font-sans);font-size:.8rem;font-weight:600}
+.portal-warm .swipe-badge--accept{color:var(--accept);border:1px solid var(--accept);background:rgba(159,177,132,.16)}
+.portal-warm .hero-num{font-family:var(--font-serif);font-weight:400;letter-spacing:-.025em;line-height:1;color:var(--sage);font-variant-numeric:tabular-nums;font-size:clamp(3rem,13vw,5rem)}
+.portal-warm .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.85rem}
+.portal-warm .stat-tile{background:var(--surface);border:1px solid var(--warm-border);border-radius:var(--r-card);box-shadow:var(--warm-shadow);padding:1.1rem 1.25rem}
+.portal-warm .stat-tile .num{color:var(--head);font-size:1.6rem}
+.portal-warm .breakdown-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--warm-border)}
+.portal-warm .breakdown-row:last-child{border-bottom:0}
+
+/* preview-only scaffolding */
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+@media(max-width:880px){.wrap{grid-template-columns:1fr}}
+.panel-label{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tertiary);margin:0 0 1rem}
+.phone{max-width:430px;margin:0 auto}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- ===== ADMIN (unchanged, for contrast) ===== -->
+    <div>
+      <p class="panel-label">Admin — institutional Bedrock (unchanged)</p>
+      <div class="shell" style="padding:0">
+        <div class="topbar">
+          <div class="topbar-brand"><span class="brandmark"></span><span class="wordmark">Bedrock Commerce</span><span class="mono" style="margin-left:.6rem">· Operating partner</span></div>
+        </div>
+        <div class="section-head">
+          <p class="eyebrow">01 · Review</p>
+          <h1 style="margin:.4rem 0 0;font-size:1.9rem">Pending engagements.</h1>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <div><h3 style="margin:0 0 .35rem">Aurelia Skincare</h3><p class="meta" style="margin:0">$3,000 retainer · 18% cut</p></div>
+            <div style="text-align:right"><span class="tag tag--negotiating">Negotiating</span><p class="num" style="font-size:1.4rem;margin:.5rem 0 0">$2,460</p><p class="mono" style="margin:0;font-size:.62rem">your take</p></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:.75rem;margin-top:1.25rem">
+          <button class="btn btn--sage">Accept</button><button class="btn">Negotiate</button><button class="btn btn--danger">Decline</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CREATOR — WARM (new) ===== -->
+    <div class="portal-warm">
+      <p class="panel-label">Creator — warmer Bedrock (new)</p>
+      <div class="shell phone" style="padding:0">
+        <div class="topbar">
+          <div class="topbar-brand"><span class="brandmark"></span><span class="wordmark">Bedrock Commerce</span><span class="mono" style="margin-left:.6rem">· Creator</span></div>
+        </div>
+
+        <div class="section-head">
+          <p class="eyebrow">Your deals</p>
+          <h1 style="margin:.4rem 0 .5rem">Hey Maya — here&rsquo;s what&rsquo;s <span class="identity">on the table</span>.</h1>
+          <p class="meta">Swipe right to accept, left to pass — or tap the buttons. Want to counter? Tap Negotiate.</p>
+        </div>
+
+        <p class="meta" style="color:var(--tertiary);margin:0 0 1rem">Deal 1 of 3 · 2 left to review</p>
+
+        <!-- swipe card, shown mid-accept-drag (data-intent="accept") -->
+        <div class="card swipe-card" data-intent="accept" style="transform:translateX(28px) rotate(1deg)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.5rem">
+            <div><p class="eyebrow" style="margin:0 0 .3rem">Brand</p><h2 style="margin:0">Aurelia Skincare</h2></div>
+            <span class="swipe-badge swipe-badge--accept">Accept ✓</span>
+          </div>
+          <p class="field-label" style="margin-bottom:.3rem">Your take</p>
+          <p class="take-num" style="font-size:clamp(2.6rem,11vw,3.4rem);margin:0">$2,460<span style="font-size:1.1rem;color:var(--mono)"> /mo</span></p>
+          <p class="meta" style="margin:.5rem 0 1.5rem">$3,000/mo retainer · Bedrock keeps 18%</p>
+          <div style="display:grid;gap:1rem">
+            <div><p class="field-label" style="margin-bottom:.3rem">Deliverables</p><p style="color:var(--body);margin:0">3 IG reels + 4 stories / month, 1 dedicated TikTok.</p></div>
+            <div><p class="field-label" style="margin-bottom:.3rem">Term</p><p style="color:var(--body);margin:0">6 months</p></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem">
+          <button class="btn btn--sage" style="flex:1 1 8rem">Accept</button>
+          <button class="btn" style="flex:1 1 8rem">Negotiate</button>
+          <button class="btn btn--danger" style="flex:1 1 6rem">Pass</button>
+        </div>
+
+        <!-- in-progress list row -->
+        <div class="section-head" style="margin-top:2rem">
+          <p class="eyebrow">In progress</p>
+          <p class="meta" style="margin:0 0 1rem">We&rsquo;ve sent these over — waiting to hear back from the Bedrock team.</p>
+          <div class="card card--link">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem">
+              <div><h3 style="margin:0 0 .4rem">Lumen Coffee</h3><p class="meta" style="margin:0">$1,800/mo · Bedrock keeps 20% · 3 months</p></div>
+              <div style="text-align:right"><span class="tag tag--negotiating">Negotiating</span><p class="take-num" style="font-size:1.5rem;margin:.55rem 0 0">$1,440</p><p class="meta" style="margin:0;font-size:.78rem">your take</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- empty state -->
+        <p class="panel-label" style="margin:2rem 0 1rem">Empty state</p>
+        <div class="card" style="text-align:center;padding:2.75rem 1.5rem">
+          <p class="serif" style="font-size:1.6rem;color:var(--head);margin:0 0 .5rem">You&rsquo;re all caught up 🎉</p>
+          <p class="meta" style="margin:0">Nothing to review right now — we&rsquo;ll let you know when a new deal lands.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== THE THREE BUILT PAGES ===== -->
+  <div class="wrap" style="grid-template-columns:repeat(3,1fr)">
+    <!-- RETAINERS -->
+    <div class="portal-warm">
+      <p class="panel-label">Retainers</p>
+      <div class="phone">
+        <div class="section-head" style="padding-top:0">
+          <p class="eyebrow">Retainers</p>
+          <h1 style="margin:.4rem 0 .5rem;font-size:1.9rem">Your locked-in deals.</h1>
+          <p class="meta">The deals you&rsquo;re confirmed on — these are the ones paying out.</p>
+        </div>
+        <div style="display:grid;gap:1rem">
+          <div class="card card--link">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.25rem">
+              <div><h3 style="margin:0 0 .3rem">Aurelia Skincare</h3><p class="meta" style="margin:0">$3,000/mo retainer · Bedrock keeps 18%</p></div>
+              <span class="tag tag--confirmed">Confirmed</span>
+            </div>
+            <p class="field-label" style="margin-bottom:.3rem">Your take</p>
+            <p class="take-num" style="font-size:2.4rem;margin:0">$2,460<span style="font-size:1rem;color:var(--mono)"> /mo</span></p>
+            <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem">
+              <span class="chip">6 months</span><span class="chip">Locked in Mar 4, 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINANCIALS -->
+    <div class="portal-warm">
+      <p class="panel-label">Financials</p>
+      <div class="phone">
+        <div class="section-head" style="padding-top:0">
+          <p class="eyebrow">Financials</p>
+          <h1 style="margin:.4rem 0 .5rem;font-size:1.9rem">What you&rsquo;re earning.</h1>
+        </div>
+        <div class="card" style="margin-bottom:1rem">
+          <p class="field-label" style="margin-bottom:.4rem">What you earn each month</p>
+          <p class="hero-num" style="margin:0 0 .6rem">$3,900</p>
+          <p class="meta" style="margin:0">This is <strong style="color:var(--body)">your take</strong> — what lands with you after Bedrock&rsquo;s cut, across 2 retainers. Not the gross retainer.</p>
+        </div>
+        <div class="stat-grid" style="margin-bottom:2rem">
+          <div class="stat-tile"><p class="num">2</p><p class="meta" style="margin:.2rem 0 0">Active retainers</p></div>
+          <div class="stat-tile"><p class="num">$1,950</p><p class="meta" style="margin:.2rem 0 0">Average per deal</p></div>
+        </div>
+        <p class="eyebrow" style="margin-bottom:.4rem">Where it comes from</p>
+        <p class="meta" style="margin:0 0 1rem">Your take from each brand.</p>
+        <div class="card">
+          <div class="breakdown-row"><span style="color:var(--body)">Aurelia Skincare</span><span class="take-num" style="font-size:1.35rem">$2,460</span></div>
+          <div class="breakdown-row"><span style="color:var(--body)">Lumen Coffee</span><span class="take-num" style="font-size:1.35rem">$1,440</span></div>
+          <div class="breakdown-row" style="border-top:1px solid var(--head);margin-top:.25rem;padding-top:1rem">
+            <span class="field-label" style="margin:0">Your monthly total</span><span class="take-num" style="font-size:1.6rem">$3,900</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="portal-warm">
+      <p class="panel-label">Profile</p>
+      <div class="phone">
+        <div class="section-head" style="padding-top:0">
+          <p class="eyebrow">Profile</p>
+          <h1 style="margin:.4rem 0 .5rem;font-size:1.9rem">Your stuff.</h1>
+          <p class="meta">Keep this current — it&rsquo;s what brands and the Bedrock team see.</p>
+        </div>
+        <div style="margin-bottom:1.25rem"><label class="field-label" style="display:block;margin-bottom:.45rem">Niche</label><input class="input" value="Skincare & beauty" /></div>
+        <div style="margin-bottom:1.25rem"><label class="field-label" style="display:block;margin-bottom:.45rem">Bio</label><textarea class="input" rows="2">Clean-beauty creator, mostly Gen-Z audience.</textarea></div>
+        <div style="margin-bottom:1.25rem"><label class="field-label" style="display:block;margin-bottom:.45rem">Instagram</label><input class="input" value="https://instagram.com/maya" /></div>
+        <div style="display:flex;align-items:center;gap:1rem;margin:1.5rem 0;flex-wrap:wrap">
+          <button class="btn btn--sage">Save changes</button><span class="save-ok">Saved! 🎉</span>
+        </div>
+        <p class="eyebrow" style="margin-bottom:.4rem">Managed by Bedrock</p>
+        <p class="meta" style="margin:0 0 1rem">These are set by the Bedrock team. Need a change? Just reach out.</p>
+        <div class="card">
+          <div class="managed-row"><span class="field-label" style="margin:0">Name</span><span class="value">Maya Chen</span></div>
+          <div class="managed-row"><span class="field-label" style="margin:0">Email</span><span class="value">maya@example.com</span></div>
+          <div class="managed-row"><span class="field-label" style="margin:0">Monthly fee</span><span class="value">$500</span></div>
+          <div class="managed-row"><span class="field-label" style="margin:0">Status</span><span class="tag" style="background:var(--sage);color:#0a0a0a;border-color:var(--sage)">Active</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

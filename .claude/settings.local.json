@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm audit *)",
+      "Bash(npx tsc *)",
+      "Bash(echo \"=== tsc exit: $? ===\")",
+      "Bash(sed -E 's/=.*/=<set>/' .env.local)",
+      "Bash(sed -E 's/=.*/=.../' .env.local.example)",
+      "Bash(node -e 'let s=\"\";process.stdin.on\\(\"data\",d=>s+=d\\).on\\(\"end\",\\(\\)=>{try{const j=JSON.parse\\(s\\);console.log\\(\"routes:\",Object.keys\\(j.routes||{}\\)\\);console.log\\(\"dynamicRoutes:\",Object.keys\\(j.dynamicRoutes||{}\\)\\)}catch\\(e\\){console.log\\(\"parse err\",e.message\\)}}\\)')",
+      "Bash(npm run *)",
+      "Bash(git -c init.defaultBranch=main init -q)",
+      "Bash(open \"/Users/nickfine05/bedrock-portal/design-preview/creator-warm.html\")",
+      "Bash(echo \"---TSC rc=$?---\")"
+    ]
+  }
+}

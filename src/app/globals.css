@@ -1,0 +1,724 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   BEDROCK DESIGN SYSTEM — token + component layer
+   Looks like an operating partner's internal ledger. Institutional, audited,
+   restrained. Square corners, hairlines, three fonts, sage rationed hard,
+   zero shadows / gradients / emoji. Nothing is pure black or white.
+   ========================================================================== */
+
+:root {
+  /* --- color: nothing pure ------------------------------------------------ */
+  --bg: #0a0a0a;          /* base background                                  */
+  --surface: #141413;     /* elevated surfaces — elevation by tone, not shadow*/
+  --deep: #050505;        /* footer / deepest                                 */
+
+  --head: #f2f1eb;        /* headline text                                    */
+  --body: #d8d6cc;        /* body copy                                        */
+  --mono: #8c8a82;        /* mono labels / metadata                           */
+  --tertiary: #6f6d66;    /* tertiary                                         */
+
+  --sage: #8a9a78;        /* the one accent — aged sage. ration it.           */
+  --hair: #232321;        /* hairline rules                                   */
+
+  --cream: #f2f1eb;       /* inversion island background                      */
+
+  /* fonts are injected by next/font in layout.tsx as CSS variables */
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  border-radius: 0;          /* square everything by default */
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--sage);
+  color: var(--deep);
+}
+
+/* --- fixed white-noise grain overlay (~1.2%) ----------------------------- */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  opacity: 0.012;
+  /* fractal noise, tiled */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   TYPE — three fonts, strict jobs
+   ========================================================================== */
+
+/* Serif: all headlines AND all numbers. Always 400. Tight. Editorial. */
+.serif,
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--head);
+}
+
+h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.02; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+h3 { font-size: 1.25rem; }
+
+/* The signature move: numbers set in serif, like pull-quotes. */
+.num {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--head);
+  font-variant-numeric: tabular-nums;
+}
+.num--hero { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+.num--lg { font-size: 2rem; }
+
+/* sage italic carries identity / hero meaning only */
+.identity {
+  font-style: italic;
+  color: var(--sage);
+}
+
+/* Mono: eyebrows, section markers, metadata, inputs, footer — readout voice. */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mono);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mono);
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: var(--mono);
+}
+
+.tertiary { color: var(--tertiary); }
+
+/* ==========================================================================
+   STRUCTURE — hairlines, sections, cards
+   ========================================================================== */
+
+.hairline { border: 0; border-top: 1px solid var(--hair); margin: 0; }
+
+/* numbered mono eyebrow (left) → serif headline (right) */
+.section-head {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--hair);
+}
+@media (max-width: 640px) {
+  .section-head { grid-template-columns: 1fr; gap: 0.5rem; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  padding: 1.5rem;
+}
+
+/* hover = color shift only, 150ms. never scale, never shadow. */
+.card--link { transition: border-color 150ms ease, background-color 150ms ease; }
+.card--link:hover { border-color: var(--tertiary); background: #17171500; }
+
+/* list bullets = 10px hairline dashes */
+.dash-list { list-style: none; padding: 0; margin: 0; }
+.dash-list > li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+.dash-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 10px;
+  height: 1px;
+  background: var(--tertiary);
+}
+
+/* ==========================================================================
+   BUTTONS & INPUTS — the only 2px-radius elements
+   ========================================================================== */
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  border-radius: 2px;
+  border: 1px solid var(--hair);
+  background: transparent;
+  color: var(--head);
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.btn:hover { border-color: var(--tertiary); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* primary action on a dark surface */
+.btn--sage { border-color: var(--sage); color: var(--sage); }
+.btn--sage:hover { background: var(--sage); color: var(--deep); }
+
+/* action on the cream inversion island */
+.btn--invert {
+  border-color: #2323211a;
+  color: var(--deep);
+  background: transparent;
+}
+.btn--invert:hover { background: var(--deep); color: var(--cream); }
+
+.btn--danger { color: var(--body); }
+.btn--danger:hover { border-color: #6f6d66; color: var(--head); }
+
+.input,
+textarea.input,
+select.input {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  border-radius: 2px;
+  border: 1px solid var(--hair);
+  background: var(--bg);
+  color: var(--head);
+  padding: 0.6rem 0.7rem;
+  width: 100%;
+}
+.input:focus { outline: none; border-color: var(--sage); }
+.input::placeholder { color: var(--tertiary); }
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mono);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+/* ==========================================================================
+   CSS-DRAWN MARKS — hairline weight, no icon library
+   ========================================================================== */
+
+/* crosshair brand-mark: 22px square with centered plus */
+.brandmark {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--head);
+  flex: none;
+}
+.brandmark::before,
+.brandmark::after {
+  content: "";
+  position: absolute;
+  background: var(--head);
+}
+.brandmark::before { left: 50%; top: 4px; bottom: 4px; width: 1px; transform: translateX(-50%); }
+.brandmark::after  { top: 50%; left: 4px; right: 4px; height: 1px; transform: translateY(-50%); }
+
+/* CTA arrow: 1px line + small rotated chevron that extends on hover */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  color: var(--head);
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.cta-arrow {
+  position: relative;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  transition: width 150ms ease;
+}
+.cta-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+.cta:hover .cta-arrow { width: 34px; }
+.cta:hover { color: var(--sage); }
+
+/* ==========================================================================
+   SIGNATURE OBJECT — the Operating Ledger
+   ========================================================================== */
+
+.ledger {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  padding: 1.5rem 1.75rem;
+}
+.ledger-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--hair);
+}
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  /* dotted divider between rows */
+  border-bottom: 1px dotted var(--hair);
+}
+.ledger-row:last-of-type { border-bottom: 0; }
+.ledger-row .label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--mono);
+}
+.ledger-row .value {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: 1.35rem;
+  color: var(--head);
+  font-variant-numeric: tabular-nums;
+}
+/* the ruled total */
+.ledger-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--head);   /* the heavier ruled total line */
+}
+.ledger-total .label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--body);
+}
+.ledger-total .value {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: 2rem;
+  color: var(--head);
+  font-variant-numeric: tabular-nums;
+}
+.ledger-total .value--sage { color: var(--sage); }   /* hero figure only */
+
+/* small mono audit caption under the ledger */
+.audit {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  color: var(--tertiary);
+}
+
+/* ==========================================================================
+   INVERSION ISLAND — one cream decision panel per major page
+   ========================================================================== */
+
+.invert {
+  background: var(--cream);
+  color: var(--deep);
+  border: 1px solid var(--cream);
+  padding: 1.75rem;
+}
+.invert .eyebrow,
+.invert .mono,
+.invert .meta { color: #4a4a44; }
+.invert h1, .invert h2, .invert h3, .invert .num { color: var(--deep); }
+
+/* ==========================================================================
+   STATUS TAGS — mono, hairline, no fill (except the sage identity case)
+   ========================================================================== */
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--hair);
+  color: var(--mono);
+}
+.tag--pending     { color: var(--body); border-color: var(--tertiary); }
+.tag--negotiating { color: var(--sage); border-color: var(--sage); }
+.tag--accepted    { color: var(--sage); border-color: var(--sage); }
+.tag--confirmed   { color: var(--deep); background: var(--sage); border-color: var(--sage); }
+.tag--declined    { color: var(--tertiary); border-color: var(--hair); }
+
+/* ==========================================================================
+   LAYOUT SHELL
+   ========================================================================== */
+
+.shell { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* admin roster table row */
+.creator-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.8fr 1fr 0.9fr 0.8fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 1.25rem;
+}
+.creator-row:last-child { border-bottom: 0 !important; }
+@media (max-width: 720px) {
+  .creator-row { grid-template-columns: 1fr 1fr; }
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+.topbar-brand { display: flex; align-items: center; gap: 0.7rem; }
+.topbar-brand .wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--head);
+}
+
+footer.site-footer {
+  background: var(--deep);
+  border-top: 1px solid var(--hair);
+  margin-top: 4rem;
+  padding: 2.5rem 0;
+}
+
+a { color: inherit; }
+
+/* ==========================================================================
+   TAB NAV — active affordance (sage underline on current tab)
+   ========================================================================== */
+
+.nav-link {
+  color: var(--mono);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.nav-link:hover { color: var(--body); }
+.nav-link[data-active="true"] {
+  color: var(--head);
+  border-bottom-color: var(--sage);
+}
+
+/* ==========================================================================
+   REVIEW DECK — drag-to-swipe card
+   ========================================================================== */
+
+.review-deck { position: relative; }
+
+.swipe-card {
+  cursor: grab;
+  touch-action: pan-y;       /* let the page scroll vertically; we own horizontal */
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform, opacity;
+}
+.swipe-card:active { cursor: grabbing; }
+
+.swipe-hint {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   ░░ PORTAL — WARM CREATOR LAYER ░░
+   Scoped to `.portal-warm` (the /portal layout wrapper). Admin never sees any
+   of this. Same brand DNA — warm palette, Source Serif headlines — but softer:
+   rounded + shadowed + tactile, sage used freely, sentence-case Inter labels
+   instead of uppercase mono, plain encouraging voice. Mobile-first.
+   Every rule below is prefixed `.portal-warm ` so nothing leaks into /admin.
+   ========================================================================== */
+
+.portal-warm {
+  /* a touch warmer + lifted from admin's flat #141413 so cards feel tactile */
+  --surface: #1a1712;
+  --surface-soft: #211d16;        /* nested fills / inputs */
+  --warm-border: #2c271f;         /* softer than admin's #232321 hairline */
+
+  /* friendly swipe-feedback colors — soft, never loud */
+  --accept: #9fb184;              /* warm green-sage */
+  --decline: #c0876a;             /* muted clay / terracotta */
+
+  /* soft, warm-tinted depth — subtle, not heavy */
+  --warm-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 12px 32px -18px rgba(138, 154, 120, 0.22),
+    0 6px 18px -12px rgba(0, 0, 0, 0.55);
+
+  --r-card: 14px;
+  --r-input: 10px;
+}
+
+/* --- voice of the labels: de-terminal. Inter, sentence case, no caps lock --- */
+.portal-warm .eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #a7b591;                 /* light sage — friendly, used freely here */
+}
+.portal-warm .field-label {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--body);
+}
+.portal-warm .meta {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mono);
+  line-height: 1.5;
+}
+/* keep the topbar context tag from reading like a terminal readout */
+.portal-warm .topbar-brand .mono { text-transform: none; letter-spacing: 0.01em; }
+
+/* --- sections: drop the institutional hairline+grid; breathe with whitespace */
+.portal-warm .section-head {
+  display: block;
+  border-top: 0;
+  padding-block: 1.75rem 1rem;
+}
+
+/* --- cards: rounded, warmer border, gentle warm shadow --------------------- */
+.portal-warm .card {
+  border-radius: var(--r-card);
+  border-color: var(--warm-border);
+  box-shadow: var(--warm-shadow);
+}
+.portal-warm .card--link { transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease; }
+.portal-warm .card--link:hover {
+  border-color: var(--sage);
+  transform: translateY(-2px);
+  background: var(--surface);
+}
+.portal-warm .ledger { border-radius: var(--r-card); border-color: var(--warm-border); box-shadow: var(--warm-shadow); }
+
+/* --- buttons: pill primary, generous touch targets ------------------------- */
+.portal-warm .btn {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: 999px;
+  border-color: var(--warm-border);
+  padding: 0.85rem 1.5rem;
+}
+.portal-warm .btn--sage {            /* filled, friendly primary */
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #0a0a0a;
+}
+.portal-warm .btn--sage:hover { background: var(--sage); filter: brightness(1.08); }
+.portal-warm .btn--danger { color: var(--mono); border-color: var(--warm-border); }
+.portal-warm .btn--danger:hover { color: var(--decline); border-color: var(--decline); }
+
+/* --- inputs: rounded, Inter (not mono), roomy, soft sage focus glow -------- */
+.portal-warm .input,
+.portal-warm textarea.input,
+.portal-warm select.input {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  border-radius: var(--r-input);
+  border-color: var(--warm-border);
+  background: var(--surface-soft);
+  padding: 0.8rem 0.9rem;
+}
+.portal-warm .input:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(138, 154, 120, 0.18);
+}
+
+/* --- status tags: soft pills, sentence case -------------------------------- */
+.portal-warm .tag {
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0.25rem 0.7rem;
+}
+.portal-warm .tag--confirmed { background: var(--sage); color: #0a0a0a; border-color: var(--sage); }
+
+/* --- the signature warm figure: a take in serif sage ----------------------- */
+.portal-warm .take-num {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--sage);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- chip: soft rounded metadata pill -------------------------------------- */
+.portal-warm .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface-soft);
+  border: 1px solid var(--warm-border);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--body);
+}
+
+/* --- swipe card: extra depth + directional accept/decline feedback --------- */
+.portal-warm .swipe-card {
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    0 22px 60px -24px rgba(0, 0, 0, 0.7),
+    0 14px 40px -22px rgba(138, 154, 120, 0.2);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.portal-warm .swipe-card[data-intent="accept"] {
+  border-color: var(--accept);
+  box-shadow: 0 0 0 1px var(--accept), 0 22px 60px -22px rgba(159, 177, 132, 0.45);
+}
+.portal-warm .swipe-card[data-intent="decline"] {
+  border-color: var(--decline);
+  box-shadow: 0 0 0 1px var(--decline), 0 22px 60px -22px rgba(192, 135, 106, 0.4);
+}
+
+.portal-warm .swipe-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.portal-warm .swipe-badge--accept { color: var(--accept); border: 1px solid var(--accept); background: rgba(159, 177, 132, 0.16); }
+.portal-warm .swipe-badge--decline { color: var(--decline); border: 1px solid var(--decline); background: rgba(192, 135, 106, 0.15); }
+
+/* --- hero figure block (Financials) + warm stat tiles ---------------------- */
+.portal-warm .hero-num {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--sage);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(3rem, 13vw, 5rem);
+}
+.portal-warm .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+.portal-warm .stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--warm-border);
+  border-radius: var(--r-card);
+  box-shadow: var(--warm-shadow);
+  padding: 1.1rem 1.25rem;
+}
+.portal-warm .stat-tile .num {
+  color: var(--head);
+  font-size: 1.6rem;
+}
+
+/* --- breakdown row: brand → your take, soft dotted lead -------------------- */
+.portal-warm .breakdown-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--warm-border);
+}
+.portal-warm .breakdown-row:last-child { border-bottom: 0; }
+
+/* friendly save confirmation */
+.portal-warm .save-ok { color: var(--accept); font-weight: 500; }
+
+/* profile form: two-up on wider screens, single column on a phone */
+.portal-warm .profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 1rem;
+}
+@media (max-width: 560px) {
+  .portal-warm .profile-grid { grid-template-columns: 1fr; }
+}
+
+/* read-only "managed by Bedrock" row */
+.portal-warm .managed-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--warm-border);
+}
+.portal-warm .managed-row:last-child { border-bottom: 0; }
+.portal-warm .managed-row .value { font-family: var(--font-sans); color: var(--head); }
